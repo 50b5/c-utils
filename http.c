@@ -140,7 +140,7 @@ static bool set_request_method(CURL *handle, http_method method){
 
     switch (method){
     case HTTP_GET:
-        err = curl_easy_setopt(handle, CURLOPT_HTTPGET, 1);
+        err = curl_easy_setopt(handle, CURLOPT_HTTPGET, 1L);
 
         if (err != CURLE_OK){
             log_write(
@@ -185,7 +185,7 @@ static bool set_request_method(CURL *handle, http_method method){
 
         break;
     case HTTP_POST:
-        err = curl_easy_setopt(handle, CURLOPT_POST, 1);
+        err = curl_easy_setopt(handle, CURLOPT_POST, 1L);
 
         if (err != CURLE_OK){
             log_write(
@@ -200,7 +200,7 @@ static bool set_request_method(CURL *handle, http_method method){
 
         break;
     case HTTP_PUT:
-        err = curl_easy_setopt(handle, CURLOPT_UPLOAD, 1);
+        err = curl_easy_setopt(handle, CURLOPT_UPLOAD, 1L);
 
         if (err != CURLE_OK){
             log_write(
